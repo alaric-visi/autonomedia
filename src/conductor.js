@@ -57,7 +57,7 @@ export class Conductor {
     this.chordBars = 0;
     this.chordLen = this.s.barsPerChord;
     for (const l of this.layers) {
-      l.patch = null; // re-picked from the seed
+      l.patch = l.lockedPatch ?? null; // re-picked from the seed unless locked in Studio
       l.patchChanged?.();
       l.setSection(1, false, 0);
       l.sectionHint = null;

@@ -172,6 +172,8 @@ body:not(.studio) .settings label:has(#bars) { display: none; }
 }
 .layer.off { opacity: 0.45; }
 .layer label { justify-content: space-between; }
+.layer label.sound-row[hidden] { display: none; }
+.layer select[data-k='patch'] { width: 118px; padding: 3px 6px; font-size: 11px; border-radius: 7px; accent-color: var(--c); }
 .layer input[type='range'] { width: 110px; accent-color: var(--c); }
 .layer .head { justify-content: flex-start; color: var(--ink); font-size: 13px; font-weight: 600; }
 .layer .head input { accent-color: var(--c); }

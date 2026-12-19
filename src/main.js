@@ -18,7 +18,7 @@ function settingsFromSeed(seed, style = DEFAULT_STYLE) {
   const rng = makeRng(`${seed}:settings`);
   const layers = {};
   for (const d of st.layers) {
-    layers[d.id] = { on: d.on ?? true, level: d.level, space: d.space, echo: d.echo, tone: d.tone ?? 0.85 };
+    layers[d.id] = { on: d.on ?? true, level: d.level, space: d.space, echo: d.echo, tone: d.tone ?? 0.85, patch: null };
   }
   // Optional layers roll; keep at least `minOn` playing.
   const optional = Object.keys(st.roll);
@@ -214,6 +214,8 @@ function renderControls() {
     card.querySelector('[data-k=on]').checked = s.on;
     card.classList.toggle('off', !s.on);
     for (const k of ['level', 'space', 'echo', 'tone']) card.querySelector(`[data-k=${k}]`).value = s[k];
+    const patchSel = card.querySelector('[data-k=patch]');
+    if (patchSel && !card.querySelector('.sound-row').hidden) patchSel.value = s.patch ?? '';
   }
   $('#key-name').textContent = `${NOTE_NAMES[settings.key]} ${settings.mode}`;
 }
@@ -227,11 +229,19 @@ function buildLayerCards() {
     card.style.setProperty('--c', `var(--${d.id})`);
     card.querySelector('.name').textContent = d.name;
     card.querySelector('[data-k=on]').setAttribute('aria-label', `${d.name} on`);
+    const patches = d.Cls.prototype.patches;
+    if (patches?.length) {
+      const row = card.querySelector('.sound-row');
+      const sel = card.querySelector('[data-k=patch]');
+      sel.innerHTML = `<option value="">Auto</option>${patches.map(([id, , label]) => `<option value="${id}">${label}</option>`).join('')}`;
+      sel.setAttribute('aria-label', `${d.name} sound`);
+      row.hidden = false;
+    }
     for (const input of card.querySelectorAll('[data-k]')) {
       input.addEventListener('input', () => {
         const k = input.dataset.k;
         const s = settings.layers[d.id];
-        s[k] = k === 'on' ? input.checked : +input.value;
+        s[k] = k === 'on' ? input.checked : k === 'patch' ? (input.value || null) : +input.value;
         card.classList.toggle('off', !s.on);
         if (engine) {
           const layer = layers.find((l) => l.id === d.id);

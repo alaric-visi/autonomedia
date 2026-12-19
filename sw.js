@@ -1,5 +1,5 @@
 // Offline support: network first (so updates show up), cached copy when offline.
-const CACHE = 'autonomedia-v2';
+const CACHE = 'autonomedia-v3';
 const FILES = [
   './', 'index.html', 'style.css', 'manifest.webmanifest', 'icon.svg',
   'src/main.js', 'src/engine.js', 'src/layers.js', 'src/conductor.js',

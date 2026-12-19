@@ -26,7 +26,8 @@ export class Layer {
     this.levelGain.connect(this.revSend).connect(engine.reverbIn);
     this.levelGain.connect(this.dlySend).connect(engine.delayIn);
 
-    this.settings = { on, level, space, echo, tone };
+    this.settings = { on, level, space, echo, tone, patch: null };
+    this.lockedPatch = null;
     this.apply(this.settings, true);
   }
 
@@ -39,6 +40,13 @@ export class Layer {
     this.revSend.gain.setTargetAtTime(s.space * 1.2, t, tc);
     this.dlySend.gain.setTargetAtTime(s.echo * 0.8, t, tc);
     this.toneFilter.frequency.setTargetAtTime(250 * 2 ** (s.tone * 6.3), t, tc);
+    if ('patch' in partial) {
+      this.lockedPatch = partial.patch || null;
+      if (this.lockedPatch) {
+        this.patch = this.lockedPatch;
+        this.patchChanged?.();
+      }
+    }
   }
 
   setIntensity(intensity, time) {
@@ -61,6 +69,7 @@ export class Layer {
   }
 
   usePatch() {
+    if (this.lockedPatch) return this.lockedPatch;
     if (!this.patch && this.patches) this.patch = this.rng.weighted(this.patches.map(([n, w]) => [n, w]));
     return this.patch;
   }
@@ -71,7 +80,7 @@ export class Layer {
   }
 
   onSection(sec) {
-    if (!this.patches) return;
+    if (!this.patches || this.lockedPatch) return;
     const chance = sec.swap?.includes(this.id) ? 0.55 : 0.12;
     if (!this.rng.chance(chance)) return;
     const others = this.patches.filter(([n]) => n !== this.patch);

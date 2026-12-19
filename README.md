@@ -75,7 +75,7 @@ All state is synced to `localStorage` (`autonomedia:settings`) and reflected in 
 index.html
 ├── style.css                 # Theme tokens per style (ambient, mallwave, splinter) & Studio mode
 ├── manifest.webmanifest      # Standalone PWA metadata
-├── sw.js                     # Network-first offline cache (autonomedia-v2)
+├── sw.js                     # Network-first offline cache (autonomedia-v3)
 └── src/
     ├── main.js               # App bootstrap, URL/localStorage persistence, UI bindings, rAF loop
     ├── rng.js                # Murmur-style string hash + Mulberry32 seeded PRNG
@@ -206,6 +206,8 @@ Seeds are hashed with a 32-bit mixing hash (Murmur-style constants) into a **Mul
 Every layer feeds through:
 `input → toneFilter (lowpass) → journeyGain → sectionGain → levelGain → [master | revSend | dlySend]`
 
+Layers that expose multiple patches (`layer.patches`) include a **Sound** dropdown inside their Studio card (`Auto` for seed-picked and section-swapped sounds, or a specific patch to lock it during live playback, resets, and offline WAV export).
+
 Future Funk's harmonic layers insert an additional quarter-note sidechain-style ducking `GainNode` (`input → pump → toneFilter`) for French-house breathing.
 
 ### Instrument Layers & Patches
@@ -263,4 +265,4 @@ window.__ng // { engine, layers, conductor, visuals }
 
 ## PWA & Caching (`sw.js`)
 
-The service worker (`autonomedia-v2`) precaches all HTML, CSS, manifest, icon, and JS module files on install and serves requests with a **network-first** strategy (falling back to the cache when offline) so code updates appear immediately while online.
+The service worker (`autonomedia-v3`) precaches all HTML, CSS, manifest, icon, and JS module files on install and serves requests with a **network-first** strategy (falling back to the cache when offline) so code updates appear immediately while online.
