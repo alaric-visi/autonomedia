@@ -1,0 +1,12 @@
+{
+  "name": "Nightglow",
+  "short_name": "Nightglow",
+  "description": "Endless generative ambient music, composed live in your browser.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070a14",
+  "theme_color": "#070a14",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

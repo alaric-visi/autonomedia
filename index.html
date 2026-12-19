@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nightglow: generative ambient</title>
+  <meta name="description" content="Endless generative ambient music, composed live in your browser.">
+  <meta name="theme-color" content="#070a14">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="top ui fade">
+    <h1>Nightglow <span class="tag">prototype</span></h1>
+    <button id="studio" class="ghost" aria-pressed="false">Studio</button>
+  </header>
+
+  <main class="ui">
+    <section class="now" aria-live="polite">
+      <div class="chord" id="chord">—</div>
+      <div class="key" id="key-name"></div>
+      <div class="section-name" id="section-name"></div>
+      <div class="meters">
+        <div class="meter" title="Position in the journey"><span>Journey</span><div class="bar"><div id="journey-fill"></div></div></div>
+        <div class="meter" title="How full the music is right now"><span>Intensity</span><div class="bar"><div id="intensity-fill"></div></div></div>
+      </div>
+    </section>
+
+    <section class="transport fade">
+      <button id="play" class="primary" aria-pressed="false">Play</button>
+      <button id="randomize">Randomize</button>
+      <label class="seed">Seed <input id="seed" spellcheck="false" autocomplete="off"></label>
+      <button id="copy" class="ghost">Copy link</button>
+    </section>
+
+    <section class="settings fade">
+      <label>Style <select id="style"></select></label>
+      <label>Key <select id="key"></select></label>
+      <label>Mode <select id="mode"></select></label>
+      <label>Tempo <input id="bpm" type="range" min="50" max="100" step="1"> <output id="bpm-out"></output></label>
+      <label>Bars per chord
+        <select id="bars"><option>1</option><option>2</option><option>4</option><option>8</option></select>
+      </label>
+      <label>Scene <select id="scene-select"></select></label>
+      <label>Volume <input id="volume" type="range" min="0" max="1" step="0.01"></label>
+      <label>Stop after
+        <select id="sleep">
+          <option value="0">Never</option><option value="15">15 min</option><option value="30">30 min</option>
+          <option value="60">1 hour</option><option value="120">2 hours</option><option value="480">8 hours</option>
+        </select>
+      </label>
+    </section>
+
+    <section id="layers" class="layers fade" aria-label="Layers"></section>
+
+    <section class="export fade" aria-label="Export">
+      <span class="label">Render to file</span>
+      <label>Length
+        <select id="render-len">
+          <option value="60">1 min</option><option value="180">3 min</option>
+          <option value="300" selected>5 min</option><option value="600">10 min</option>
+        </select>
+      </label>
+      <button id="render">Render WAV</button>
+      <span id="render-status" class="status" aria-live="polite"></span>
+    </section>
+
+    <p class="hint fade">Space play/stop · R randomize · H hide controls · F full screen</p>
+  </main>
+
+  <template id="layer-tpl">
+    <div class="layer">
+      <label class="head"><input type="checkbox" data-k="on"> <span class="name"></span></label>
+      <label>Level <input type="range" data-k="level" min="0" max="1" step="0.01"></label>
+      <label>Tone <input type="range" data-k="tone" min="0" max="1" step="0.01"></label>
+      <label>Space <input type="range" data-k="space" min="0" max="1" step="0.01"></label>
+      <label>Echo <input type="range" data-k="echo" min="0" max="1" step="0.01"></label>
+    </div>
+  </template>
+</body>
+</html>
