@@ -3,6 +3,7 @@ import { AMBIENT_LAYERS } from './layers.js';
 import { MALL_LAYERS } from './mall.js';
 import { SPLINTER_LAYERS } from './splinter.js';
 import { FUTUREFUNK_LAYERS } from './futurefunk.js';
+import { JAZZ_LAYERS } from './jazz.js';
 
 // Arrangement sections, 8 bars each. weight: number or f(intensity).
 // mute / force / boost act on layer ids; drums sets the drum mode; chordRate slows the chords;
@@ -53,7 +54,39 @@ const FUTUREFUNK_SECTIONS = [
   { id: 'drop', name: 'Full drop', force: ['beat', 'bass', 'chops', 'brass', 'guitar'], drums: 'full', boost: { beat: 1.1, chops: 1.15 }, after: ['filter', 'breakdown', 'bassline', 'halftime'], weight: 0.6 },
 ];
 
+const JAZZ_SECTIONS = [
+  { id: 'head', name: 'The head', force: ['bass', 'beat', 'keys'], drums: 'full', weight: 3, repeat: true },
+  { id: 'horn', name: '{horn} solo', force: ['horn', 'bass', 'beat'], mute: ['vibes'], boost: { horn: 1.25, keys: 0.8 }, swap: ['horn'], drums: 'full', weight: (a) => 0.5 + 1.5 * a },
+  { id: 'piano', name: '{keys} solo', mute: ['horn'], force: ['keys', 'bass', 'beat'], boost: { keys: 1.25 }, swap: ['keys'], drums: 'full', weight: 1.2 },
+  { id: 'vibes', name: '{vibes} chorus', mute: ['horn'], force: ['vibes', 'bass', 'beat'], boost: { vibes: 1.25 }, swap: ['vibes'], drums: 'full', weight: 0.9 },
+  { id: 'basswalk', name: '{bass} walk', mute: ['horn', 'vibes', 'pad'], force: ['bass', 'beat'], boost: { bass: 1.25, keys: 0.7 }, swap: ['bass'], drums: 'perc', weight: 0.8 },
+  { id: 'ballad', name: 'Ballad', mute: ['vibes'], force: ['keys', 'pad', 'bass'], boost: { pad: 1.25, keys: 1.15 }, drums: 'half', chordRate: 2, resetLift: true, weight: (a) => 0.4 + 1.2 * (1 - a) },
+  { id: 'brushes', name: 'Brushes', mute: ['horn', 'pad', 'vibes'], force: ['bass', 'beat', 'keys'], drums: 'perc', weight: (a) => 0.3 + 0.8 * (1 - a) },
+  { id: 'lift', name: 'Key change', lift: 2, force: ['bass', 'beat', 'keys', 'horn'], drums: 'roll', weight: (a) => 0.15 + 0.9 * a },
+  { id: 'out', name: 'All in', force: ['bass', 'beat', 'keys', 'horn', 'vibes'], drums: 'full', boost: { horn: 1.15 }, after: ['ballad', 'brushes', 'basswalk'], weight: 0.6 },
+];
+
 export const STYLES = {
+  jazz: {
+    name: 'Jazz',
+    layers: JAZZ_LAYERS,
+    harmony: 'jazz',
+    tape: 0.25,
+    bpm: [88, 124],
+    bpmRange: [68, 150],
+    swing: [0.22, 0.34],
+    bars: [[1, 2], [2, 3]],
+    modes: [['Dorian', 3.5], ['Ionian', 3], ['Mixolydian', 2.5], ['Aeolian', 1.5], ['Lydian', 1.5]],
+    journeyBars: 64,
+    roll: { keys: 0.95, horn: 0.85, vibes: 0.65, pad: 0.55 },
+    minOn: 4,
+    sections: JAZZ_SECTIONS,
+    modeSections: {
+      Lydian: ['ballad'], Ionian: ['out'], Mixolydian: ['horn'],
+      Dorian: ['head', 'piano'], Aeolian: ['brushes'], Phrygian: ['basswalk'],
+    },
+    scenes: ['aurora', 'constellation', 'radar', 'drift', 'tide', 'flow'],
+  },
   futurefunk: {
     name: 'Future Funk',
     layers: FUTUREFUNK_LAYERS,

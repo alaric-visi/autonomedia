@@ -22,6 +22,7 @@
   --chops: #ff4fd8;
   --guitar: #ffd166;
   --brass: #3ef2ff;
+  --horn: #f4b860;
 
   color-scheme: dark;
   font-family: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, sans-serif;
@@ -280,3 +281,34 @@ body[data-style='futurefunk'] button.primary { background: linear-gradient(90deg
 body[data-style='futurefunk'] button.primary:hover { background: linear-gradient(90deg, #ff79e2, #ffe08a); }
 body[data-style='futurefunk'] .meter .bar div { background: linear-gradient(90deg, #ff4fd8, #3ef2ff, #ffd166); }
 body[data-style='futurefunk'] .section-name { color: #ffd166; text-shadow: 0 0 12px rgba(255, 79, 216, 0.65); }
+
+/* Jazz: midnight Blue Note velvet, warm brass amber, editorial serif chord names. */
+body[data-style='jazz'] {
+  --accent: #f4b860;
+  --dim: #a89f91;
+  --line: rgba(244, 184, 96, 0.22);
+  --panel: rgba(14, 15, 24, 0.76);
+  --beat: #d8c3a5;
+  --bass: #8ab4f8;
+  --keys: #ffe3a3;
+  --horn: #f4b860;
+  --vibes: #e07a5f;
+  --pad: #9a8c98;
+  background:
+    radial-gradient(ellipse at 50% 115%, rgba(244, 184, 96, 0.22) 0%, transparent 50%),
+    radial-gradient(ellipse at 18% 5%, rgba(36, 52, 92, 0.5) 0%, transparent 55%),
+    linear-gradient(#070912, #0d111f 60%, #16141f);
+}
+body[data-style='jazz'] .chord {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #ffe8b8;
+  text-shadow: 0 0 28px rgba(244, 184, 96, 0.42);
+}
+body[data-style='jazz'] h1 { font-family: Georgia, 'Times New Roman', serif; font-style: italic; letter-spacing: 0.22em; }
+body[data-style='jazz'] button.primary { background: linear-gradient(90deg, #f4b860, #ffe3a3); color: #16110a; }
+body[data-style='jazz'] button.primary:hover { background: linear-gradient(90deg, #f7c77e, #ffedc0); }
+body[data-style='jazz'] .meter .bar div { background: linear-gradient(90deg, #e07a5f, #f4b860, #ffe3a3); }
+body[data-style='jazz'] .section-name { color: #f4b860; letter-spacing: 0.26em; text-shadow: 0 0 12px rgba(244, 184, 96, 0.45); }
