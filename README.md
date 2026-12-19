@@ -12,13 +12,13 @@ Autonomedia is a Progressive Web App (PWA) that composes and synthesizes continu
 ![Autonomedia Jazz style showing the Constellation scene with midnight blue and warm brass palette and chord readout Fm9 in Ab Ionian](docs/screenshots/jazz-constellation.png)
 
 ### Future Funk — *Memphis* scene
-![Autonomedia Future Funk style showing the Memphis scene with neon geometric shapes and chord readout Gm7b5 in Ab Mixolydian](docs/screenshots/futurefunk-memphis.png)
+![Autonomedia Future Funk style showing the Memphis scene with neon geometric shapes and chord readout Bbm9 in Ab Mixolydian](docs/screenshots/futurefunk-memphis.png)
 
 ### Splinter (IDM / DnB) — *Tunnel* scene
-![Autonomedia Splinter style showing the Tunnel scene with live chord readout Fm9 in Bb Dorian](docs/screenshots/splinter-tunnel.png)
+![Autonomedia Splinter style showing the Tunnel scene with horizontal slice glitch and chord readout Ab9 in Bb Dorian](docs/screenshots/splinter-tunnel.png)
 
-### Mallwave — *Plaza* scene (Kaleidoscope lens)
-![Autonomedia Mallwave style showing the Plaza scene through the kaleidoscope lens with VHS overlay and chord readout Em9 in E Dorian](docs/screenshots/mallwave-plaza.png)
+### Mallwave — *Plaza* scene
+![Autonomedia Mallwave style showing the Plaza sunset grid scene with VHS overlay and chord readout A9 in E Dorian](docs/screenshots/mallwave-plaza.png)
 
 ### Ambient — *Idle* interface
 ![Autonomedia Ambient style showing the minimal controls, seed input, and D Dorian configuration](docs/screenshots/ambient-idle.png)
@@ -55,7 +55,7 @@ Open `http://localhost:8080` and press **Play** (or `Space`).
 | Key | Action |
 | --- | --- |
 | `Space` | Play / Stop |
-| `R` | Randomize seed |
+| `R` | Randomise seed |
 | `H` | Toggle hidden UI (visuals only) |
 | `F` | Toggle fullscreen |
 

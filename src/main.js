@@ -254,7 +254,7 @@ function buildControls() {
   buildLayerCards();
 
   $('#play').addEventListener('click', () => (conductor?.playing ? stop() : play()));
-  $('#randomize').addEventListener('click', () => newSeed(randomSeedWord()));
+  $('#randomise').addEventListener('click', () => newSeed(randomSeedWord()));
   $('#seed').addEventListener('change', (e) => newSeed(e.target.value.trim() || randomSeedWord()));
   $('#copy').addEventListener('click', async () => {
     save();
@@ -300,7 +300,7 @@ function buildControls() {
     if (e.code === 'Space') {
       e.preventDefault();
       $('#play').click();
-    } else if (e.key === 'r') $('#randomize').click();
+    } else if (e.key === 'r') $('#randomise').click();
     else if (e.key === 'h') document.body.classList.toggle('hidden-ui');
     else if (e.key === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
   });
