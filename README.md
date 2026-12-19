@@ -1,21 +1,24 @@
-# Nightglow
+# Autonomedia
 
 > Endless generative music, synthesized and visualized live in the browser with zero dependencies, zero samples, and zero build step.
 
-Nightglow is a Progressive Web App (PWA) that composes and synthesizes continuous, evolving music in real time using the Web Audio API and renders audio-reactive 2D Canvas visuals across three distinct styles: **Splinter (IDM / DnB)**, **Mallwave**, and **Ambient**. Every piece is deterministically reproducible from a shareable seed and URL hash, and can be exported offline as a normalized 16-bit stereo WAV file.
+Autonomedia is a Progressive Web App (PWA) that composes and synthesizes continuous, evolving music in real time using the Web Audio API and renders audio-reactive 2D Canvas visuals across four distinct styles: **Future Funk**, **Splinter (IDM / DnB)**, **Mallwave**, and **Ambient**. Every piece is deterministically reproducible from a shareable seed and URL hash, and can be exported offline as a normalized 16-bit stereo WAV file.
 
 ---
 
 ## Screenshots
 
-### Splinter (IDM / DnB) — *Tunnel* scene
-![Nightglow Splinter style showing the Tunnel scene with live chord readout Cm7b5 in Bb Aeolian](docs/screenshots/splinter-tunnel.png)
+### Future Funk — *Memphis* scene
+![Autonomedia Future Funk style showing the Memphis scene with neon geometric shapes and chord readout Gm7b5 in Ab Mixolydian](docs/screenshots/futurefunk-memphis.png)
 
-### Mallwave — *Plaza* scene
-![Nightglow Mallwave style showing the Plaza sunset grid scene with VHS overlay and chord readout Amaj9 in D Lydian](docs/screenshots/mallwave-plaza.png)
+### Splinter (IDM / DnB) — *Tunnel* scene
+![Autonomedia Splinter style showing the Tunnel scene with live chord readout Fm9 in Bb Dorian](docs/screenshots/splinter-tunnel.png)
+
+### Mallwave — *Plaza* scene (Kaleidoscope lens)
+![Autonomedia Mallwave style showing the Plaza scene through the kaleidoscope lens with VHS overlay and chord readout Em9 in E Dorian](docs/screenshots/mallwave-plaza.png)
 
 ### Ambient — *Idle* interface
-![Nightglow Ambient style showing the minimal controls, seed input, and D Dorian configuration](docs/screenshots/ambient-idle.png)
+![Autonomedia Ambient style showing the minimal controls, seed input, and D Dorian configuration](docs/screenshots/ambient-idle.png)
 
 ---
 
@@ -23,7 +26,7 @@ Nightglow is a Progressive Web App (PWA) that composes and synthesizes continuou
 
 - **100% live synthesis** — no audio samples, no external libraries, no bundler; pure ES modules running directly in the browser.
 - **Deterministic seeding** — a string seed (`adjective-noun-NNN`) drives independent PRNG streams for settings, harmony, journey arc, arrangement sections, and every instrument layer.
-- **Three musical styles** — each with its own band of synthesized layers, harmonic engine, tempo/swing range, tape saturation amount, section rules, color palette, and visual scene pool.
+- **Four musical styles** — **Future Funk**, **Splinter (IDM / DnB)**, **Mallwave**, and **Ambient**, each with its own band of synthesized layers, harmonic engine, tempo/swing range, tape saturation amount, section rules, color palette, and visual scene pool.
 - **Long-form arrangement** — a slow `Journey` intensity arc modulates layer density and triggers 8-bar sections (breakdowns, solos, key lifts, drops, half-time switches) with automatic patch swaps.
 - **Whole-mix glitch DSP** — beat-repeat stutter (with optional halving "staircase" pitch climb), quadratic tape-stop delay warp, and parallel 5-bit staircase wave-shaper bit-crusher.
 - **Audio-reactive visuals** — 14 procedural 2D Canvas scenes rendered offscreen and composited through post-processing lenses (`mirror`, `kaleido`, `wall`, `pixel`, `echo`, `slice`, `droste`, `tilt`).
@@ -34,11 +37,11 @@ Nightglow is a Progressive Web App (PWA) that composes and synthesizes continuou
 
 ## Quick Start
 
-Because Nightglow uses ES modules and a service worker, serve it over HTTP rather than `file://`:
+Because Autonomedia uses ES modules and a service worker, serve it over HTTP rather than `file://`:
 
 ```bash
-git clone https://github.com/alaric-visi/nightglow.git
-cd nightglow
+git clone https://github.com/alaric-visi/autonomedia.git
+cd autonomedia
 python3 -m http.server 8080
 ```
 
@@ -55,7 +58,7 @@ Open `http://localhost:8080` and press **Play** (or `Space`).
 
 ### Shareable URL Hash
 
-All state is synced to `localStorage` (`nightglow:settings`) and reflected in the URL fragment:
+All state is synced to `localStorage` (`autonomedia:settings`) and reflected in the URL fragment:
 
 ```
 #style=splinter&seed=drifting-glow-660&key=10&mode=Aeolian&bpm=169&bars=2&layers=pad,beat,bass,blips,glitch
@@ -69,7 +72,7 @@ All state is synced to `localStorage` (`nightglow:settings`) and reflected in th
 index.html
 ├── style.css                 # Theme tokens per style (ambient, mallwave, splinter) & Studio mode
 ├── manifest.webmanifest      # Standalone PWA metadata
-├── sw.js                     # Network-first offline cache (nightglow-v6)
+├── sw.js                     # Network-first offline cache (autonomedia-v1)
 └── src/
     ├── main.js               # App bootstrap, URL/localStorage persistence, UI bindings, rAF loop
     ├── rng.js                # Murmur-style string hash + Mulberry32 seeded PRNG
@@ -80,6 +83,7 @@ index.html
     ├── layers.js             # Base Layer class + Ambient layers & shared Pad/Drum layers
     ├── mall.js               # Mallwave instrument layers (Keys, Bass, Lead, Vibes, Mall ambience, Drums)
     ├── splinter.js           # Splinter instrument layers (BreakLayer, ReeseLayer, BlipLayer, GlitchLayer)
+    ├── futurefunk.js         # Future Funk layers (DiscoDrum, FunkBass, DiscoChop, FunkGuitar, DiscoBrass)
     ├── visuals.js            # Offscreen 2D Canvas scenes, adaptive FFT bands, lenses, transitions
     └── render.js             # Chunked OfflineAudioContext renderer + 16-bit PCM WAV encoder
 ```
@@ -175,7 +179,7 @@ Seeds are hashed with a 32-bit mixing hash (Murmur-style constants) into a **Mul
 ### Harmony (`src/music.js`)
 - **6 modes**: Aeolian, Dorian, Phrygian, Lydian, Mixolydian, Ionian.
 - **`drift` harmony (Ambient)**: Weighted scale-degree random walk avoiding diminished chords (`dim`) and discouraging immediate repetition.
-- **`jazz` harmony (Splinter & Mallwave)**: Weighted library of 15 classic progressions (including `ii–V–I–I`, the `IV–V–iii–vi` "royal road", `I–vi–ii–V`, `vi–ii–V–I`, and slow 8-bar turnarounds) rendered with 7ths and 9ths (minor 9ths are omitted automatically to avoid clashes).
+- **`jazz` harmony (Future Funk, Splinter & Mallwave)**: Weighted library of 15 classic progressions (including `ii–V–I–I`, the `IV–V–iii–vi` "royal road", `I–vi–ii–V`, `vi–ii–V–I`, and slow 8-bar turnarounds) rendered with 7ths and 9ths (minor 9ths are omitted automatically to avoid clashes).
 - **Modal borrowing**: Occasional parallel-mode substitutions (`borrowChance` of `0.14` for `jazz`, `0.07` for `drift`).
 - **Peak modulation**: Around journey phase `0.42–0.60`, the piece may modulate by a fourth or fifth (`+5` or `+7` semitones) before returning home after phase `0.82`.
 
@@ -188,6 +192,7 @@ Seeds are hashed with a 32-bit mixing hash (Murmur-style constants) into a **Mul
 
 | Style | Default Tempo | Harmony | Tape | Scenes |
 | --- | --- | --- | --- | --- |
+| **Future Funk** | 118–132 BPM (range 110–142, swing 0.02–0.12) | `jazz` | `0.35` | `memphis`, `fountain`, `plaza`, `shards`, `tunnel`, `flow` |
 | **Splinter (IDM / DnB)** *(default)* | 164–176 BPM (range 140–180) | `jazz` | `0.0` | `tunnel`, `shards`, `scope`, `mosaic`, `flow`, `constellation` |
 | **Mallwave** | 76–96 BPM (swing 0.05–0.20) | `jazz` | `0.85` | `plaza`, `fountain`, `memphis`, `flow`, `radar` |
 | **Ambient** | 60–84 BPM | `drift` | `0.0` | `radar`, `aurora`, `drift`, `tide`, `bloom`, `constellation`, `flow` |
@@ -196,8 +201,11 @@ Seeds are hashed with a 32-bit mixing hash (Murmur-style constants) into a **Mul
 Every layer feeds through:
 `input → toneFilter (lowpass) → journeyGain → sectionGain → levelGain → [master | revSend | dlySend]`
 
+Future Funk's harmonic layers insert an additional quarter-note sidechain-style ducking `GainNode` (`input → pump → toneFilter`) for French-house breathing.
+
 ### Instrument Layers & Patches
 
+- **Future Funk (`src/futurefunk.js`)**: `Drums` (`DiscoDrumLayer`: four-on-the-floor kick, layered snare/clap, offbeat open hats, fills), `Funk bass` (*Slap bass, French bass, Octave bass* with chromatic walk-ups), `Disco chops` (*Filter chops, Vocal chops, String chops* with 8-bar filter sweeps and occasional micro-stutters), `Keys` (`EPianoLayer`), `Guitar` (`FunkGuitarLayer`: muted 16th-note disco rhythm strums), `Horns` (*Disco horns, Synth stabs, Poly brass*), `Strings` (`PadLayer`).
 - **Ambient (`src/layers.js`)**: `Drone`, `Ocean air`, `Strings` (`PadLayer`: *Strings, Choir, Glass pad, Synth pad*), `Glass bells`, `Plucks` (`ArpLayer`), `Drums` (`DrumLayer` with patterns *halftime, downtempo, broken, minimal, rolling, dub*).
 - **Mallwave (`src/mall.js`)**: `Mall ambience`, `Keys` (*Tine piano, Reed piano, Organ, Synth brass, Glass keys*), `Strings` (`PadLayer`), `Bass` (*Slap bass, Fretless bass, Synth bass*), `Drums` (`MallDrumLayer`), `Mallets` (*Vibraphone, Marimba, Steel drum, Kalimba*), `Lead` (*Sax, Flute, Synth, Muted trumpet*).
 - **Splinter (`src/splinter.js`)**: `Pad` (`PadLayer`), `Keys` (`EPianoLayer`), `Breaks` (`BreakLayer`), `Bass` (*Reese bass, Neuro bass, Sub bass*), `Blips` (*FM blips, Chip blips, Plucks*), `Glitch` (`GlitchLayer`).
@@ -249,4 +257,4 @@ window.__ng // { engine, layers, conductor, visuals }
 
 ## PWA & Caching (`sw.js`)
 
-The service worker (`nightglow-v6`) precaches all HTML, CSS, manifest, icon, and JS module files on install and serves requests with a **network-first** strategy (falling back to the cache when offline) so code updates appear immediately while online.
+The service worker (`autonomedia-v1`) precaches all HTML, CSS, manifest, icon, and JS module files on install and serves requests with a **network-first** strategy (falling back to the cache when offline) so code updates appear immediately while online.

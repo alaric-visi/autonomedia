@@ -2,6 +2,7 @@
 import { AMBIENT_LAYERS } from './layers.js';
 import { MALL_LAYERS } from './mall.js';
 import { SPLINTER_LAYERS } from './splinter.js';
+import { FUTUREFUNK_LAYERS } from './futurefunk.js';
 
 // Arrangement sections, 8 bars each. weight: number or f(intensity).
 // mute / force / boost act on layer ids; drums sets the drum mode; chordRate slows the chords;
@@ -40,7 +41,39 @@ const SPLINTER_SECTIONS = [
   { id: 'lift', name: 'Key change', lift: 3, force: ['beat', 'bass', 'pad'], drums: 'full', weight: (a) => 0.15 + 0.8 * a },
 ];
 
+const FUTUREFUNK_SECTIONS = [
+  { id: 'dance', name: 'Dancefloor', force: ['beat', 'bass'], drums: 'full', weight: 3, repeat: true },
+  { id: 'filter', name: 'Filter sweep', mute: ['bass', 'brass'], force: ['chops', 'beat'], drums: 'perc', boost: { chops: 1.25 }, chordRate: 2, weight: (a) => 0.4 + 0.9 * (1 - a) },
+  { id: 'chop', name: '{chops}', force: ['chops', 'beat', 'bass'], mute: ['brass'], swap: ['chops'], boost: { chops: 1.25 }, drums: 'full', weight: (a) => 0.5 + 1.3 * a },
+  { id: 'horns', name: '{brass} hit', force: ['brass', 'beat', 'bass'], boost: { brass: 1.25, guitar: 1.1 }, swap: ['brass'], drums: 'full', weight: (a) => 0.4 + 1.2 * a },
+  { id: 'bassline', name: '{bass} break', mute: ['chops', 'keys', 'brass', 'pad'], force: ['bass', 'beat', 'guitar'], swap: ['bass'], drums: 'full', boost: { bass: 1.2, guitar: 1.15 }, weight: 0.9 },
+  { id: 'breakdown', name: 'Breakdown', mute: ['beat', 'bass', 'brass'], force: ['pad', 'keys'], drums: 'out', chordRate: 2, resetLift: true, weight: (a) => 0.3 + 1.1 * (1 - a) },
+  { id: 'halftime', name: 'Half-time', force: ['bass', 'beat'], drums: 'half', chordRate: 2, boost: { pad: 1.2 }, weight: 0.8 },
+  { id: 'lift', name: 'Key change', lift: 2, force: ['beat', 'bass', 'chops', 'brass'], drums: 'full', weight: (a) => 0.15 + 1.1 * a },
+  { id: 'drop', name: 'Full drop', force: ['beat', 'bass', 'chops', 'brass', 'guitar'], drums: 'full', boost: { beat: 1.1, chops: 1.15 }, after: ['filter', 'breakdown', 'bassline', 'halftime'], weight: 0.6 },
+];
+
 export const STYLES = {
+  futurefunk: {
+    name: 'Future Funk',
+    layers: FUTUREFUNK_LAYERS,
+    harmony: 'jazz',
+    tape: 0.35,
+    bpm: [118, 132],
+    bpmRange: [110, 142],
+    swing: [0.02, 0.12],
+    bars: [[1, 1], [2, 3]],
+    modes: [['Ionian', 3.5], ['Mixolydian', 2.5], ['Lydian', 2], ['Dorian', 2]],
+    journeyBars: 64,
+    roll: { pad: 0.7, keys: 0.8, guitar: 0.85, brass: 0.7, chops: 0.95 },
+    minOn: 5,
+    sections: FUTUREFUNK_SECTIONS,
+    modeSections: {
+      Lydian: ['breakdown'], Ionian: ['drop'], Mixolydian: ['bassline'],
+      Dorian: ['dance', 'chop'], Aeolian: ['filter'], Phrygian: ['halftime'],
+    },
+    scenes: ['memphis', 'fountain', 'plaza', 'shards', 'tunnel', 'flow'],
+  },
   splinter: {
     name: 'Splinter (IDM / DnB)',
     layers: SPLINTER_LAYERS,

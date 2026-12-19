@@ -8,7 +8,7 @@ import { Visuals, SCENES } from './visuals.js';
 import { renderPiece, toWav } from './render.js';
 
 const $ = (sel) => document.querySelector(sel);
-const STORAGE_KEY = 'nightglow:settings';
+const STORAGE_KEY = 'autonomedia:settings';
 
 // ---------- Settings ----------
 
@@ -437,7 +437,7 @@ async function renderToFile() {
     const blob = toWav(buffer);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `nightglow-${settings.seed}-${seconds / 60}min.wav`;
+    a.download = `autonomedia-${settings.seed}-${seconds / 60}min.wav`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
     const secs = ((performance.now() - t0) / 1000).toFixed(1);

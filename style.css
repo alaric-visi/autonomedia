@@ -19,6 +19,9 @@
   --lead: #6ef3e5;
   --blips: #c6ff3d;
   --glitch: #ff3df0;
+  --chops: #ff4fd8;
+  --guitar: #ffd166;
+  --brass: #3ef2ff;
 
   color-scheme: dark;
   font-family: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, sans-serif;
@@ -245,3 +248,35 @@ body[data-style='splinter'] .section-name { color: #c6ff3d; font-family: ui-mono
 .section-name.big { font-size: 1.05rem; opacity: 0.95; }
 .section-name.big.flash { animation: mode-in 3s ease-out forwards; }
 @keyframes mode-in { 0% { opacity: 0; transform: scale(1.8); letter-spacing: 0.6em; } 20% { opacity: 1; transform: scale(1); } 100% { opacity: 0.9; letter-spacing: 0.24em; } }
+
+/* Future Funk: Tokyo neon, hot magenta, electric cyan & sunset gold. */
+body[data-style='futurefunk'] {
+  --accent: #ff4fd8;
+  --dim: #d2b4e8;
+  --line: rgba(255, 79, 216, 0.24);
+  --panel: rgba(24, 8, 42, 0.7);
+  --beat: #ffd166;
+  --bass: #3ef2ff;
+  --pad: #b98aff;
+  --keys: #ff8de1;
+  background:
+    radial-gradient(ellipse at 50% 110%, #ff4fd8 0%, transparent 44%),
+    radial-gradient(ellipse at 20% 0%, #23105a 0%, transparent 55%),
+    linear-gradient(#0f0524, #1b0736 60%, #29094a);
+}
+body[data-style='futurefunk'] .chord {
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #fff6b7 0%, #ff79d8 52%, #3ef2ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 22px rgba(255, 79, 216, 0.55));
+}
+body[data-style='futurefunk'] h1 { font-style: italic; }
+body[data-style='futurefunk'] button.primary { background: linear-gradient(90deg, #ff4fd8, #ffd166); color: #160524; }
+body[data-style='futurefunk'] button.primary:hover { background: linear-gradient(90deg, #ff79e2, #ffe08a); }
+body[data-style='futurefunk'] .meter .bar div { background: linear-gradient(90deg, #ff4fd8, #3ef2ff, #ffd166); }
+body[data-style='futurefunk'] .section-name { color: #ffd166; text-shadow: 0 0 12px rgba(255, 79, 216, 0.65); }

@@ -1,6 +1,6 @@
 {
-  "name": "Nightglow",
-  "short_name": "Nightglow",
+  "name": "Autonomedia",
+  "short_name": "Autonomedia",
   "description": "Endless generative ambient music, composed live in your browser.",
   "start_url": "./",
   "display": "standalone",
