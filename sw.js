@@ -1,9 +1,9 @@
 // Offline support: network first (so updates show up), cached copy when offline.
-const CACHE = 'autonomedia-v3';
+const CACHE = 'autonomedia-v4';
 const FILES = [
   './', 'index.html', 'style.css', 'manifest.webmanifest', 'icon.svg',
   'src/main.js', 'src/engine.js', 'src/layers.js', 'src/conductor.js',
-  'src/music.js', 'src/rng.js', 'src/visuals.js', 'src/render.js', 'src/mall.js', 'src/styles.js',
+  'src/music.js', 'src/rng.js', 'src/visuals.js', 'src/render.js', 'src/video.js', 'src/mall.js', 'src/styles.js',
   'src/splinter.js', 'src/futurefunk.js', 'src/jazz.js',
 ];
 

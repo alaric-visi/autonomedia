@@ -34,6 +34,7 @@ Autonomedia is a Progressive Web App (PWA) that composes and synthesizes continu
 - **Whole-mix glitch DSP** — beat-repeat stutter (with optional halving "staircase" pitch climb), quadratic tape-stop delay warp, and parallel 5-bit staircase wave-shaper bit-crusher.
 - **Audio-reactive visuals** — 14 procedural 2D Canvas scenes rendered offscreen and composited through post-processing lenses (`mirror`, `kaleido`, `wall`, `pixel`, `echo`, `slice`, `droste`, `tilt`).
 - **Offline WAV export** — faster-than-real-time rendering via `OfflineAudioContext` with chunked look-ahead scheduling and peak normalization to approximately −1 dBFS.
+- **Live video recording (MP4 / WebM)** — records the live `#scene` canvas and Web Audio output simultaneously via `MediaRecorder`, preferring native H.264/AAC MP4 where supported with automatic WebM fallback.
 - **Offline-capable PWA** — network-first service worker (`sw.js`) caches all source modules for offline playback.
 
 ---
@@ -75,7 +76,7 @@ All state is synced to `localStorage` (`autonomedia:settings`) and reflected in 
 index.html
 ├── style.css                 # Theme tokens per style (ambient, mallwave, splinter) & Studio mode
 ├── manifest.webmanifest      # Standalone PWA metadata
-├── sw.js                     # Network-first offline cache (autonomedia-v3)
+├── sw.js                     # Network-first offline cache (autonomedia-v4)
 └── src/
     ├── main.js               # App bootstrap, URL/localStorage persistence, UI bindings, rAF loop
     ├── rng.js                # Murmur-style string hash + Mulberry32 seeded PRNG
@@ -89,7 +90,8 @@ index.html
     ├── futurefunk.js         # Future Funk layers (DiscoDrum, FunkBass, DiscoChop, FunkGuitar, DiscoBrass)
     ├── jazz.js               # Jazz quartet/quintet layers (UprightBass, JazzDrum, JazzPiano, JazzHorn)
     ├── visuals.js            # Offscreen 2D Canvas scenes, adaptive FFT bands, lenses, transitions
-    └── render.js             # Chunked OfflineAudioContext renderer + 16-bit PCM WAV encoder
+    ├── render.js             # Chunked OfflineAudioContext renderer + 16-bit PCM WAV encoder
+    └── video.js              # Live Canvas + Web Audio MediaRecorder (MP4 / WebM)
 ```
 
 ### Runtime Data Flow
@@ -265,4 +267,4 @@ window.__ng // { engine, layers, conductor, visuals }
 
 ## PWA & Caching (`sw.js`)
 
-The service worker (`autonomedia-v3`) precaches all HTML, CSS, manifest, icon, and JS module files on install and serves requests with a **network-first** strategy (falling back to the cache when offline) so code updates appear immediately while online.
+The service worker (`autonomedia-v4`) precaches all HTML, CSS, manifest, icon, and JS module files on install and serves requests with a **network-first** strategy (falling back to the cache when offline) so code updates appear immediately while online.

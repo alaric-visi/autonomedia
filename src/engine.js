@@ -264,6 +264,15 @@ export class Engine {
     }
   }
 
+  // Lazily create a MediaStream tap for live video recording (not used in OfflineAudioContext).
+  getAudioStream() {
+    if (!this.streamDest) {
+      this.streamDest = this.ctx.createMediaStreamDestination();
+      this.volume.connect(this.streamDest);
+    }
+    return this.streamDest.stream;
+  }
+
   get now() {
     return this.ctx.currentTime;
   }

@@ -6,6 +6,7 @@ import { makeRng, randomSeedWord } from './rng.js';
 import { MODES, NOTE_NAMES } from './music.js';
 import { Visuals, SCENES } from './visuals.js';
 import { renderPiece, toWav } from './render.js';
+import { VideoRecorder, pickVideoFormat } from './video.js';
 
 const $ = (sel) => document.querySelector(sel);
 const STORAGE_KEY = 'autonomedia:settings';
@@ -130,6 +131,7 @@ async function play() {
 
 function stop(fade = 1.5) {
   if (!conductor?.playing) return;
+  if (videoRec?.recording) stopVideoRecording();
   engine.fadeOut(fade);
   const c = conductor;
   c.stop();
@@ -300,6 +302,14 @@ function buildControls() {
     localStorage.setItem(`${STORAGE_KEY}:scene`, scene);
   });
   $('#render').addEventListener('click', renderToFile);
+  const fmt = pickVideoFormat();
+  const recBtn = $('#record-video');
+  if (fmt) recBtn.textContent = `Record ${fmt.label}`;
+  else {
+    recBtn.disabled = true;
+    recBtn.title = 'Video recording is not supported in this browser';
+  }
+  recBtn.addEventListener('click', toggleVideoRecording);
   $('#studio').addEventListener('click', () => {
     const on = document.body.classList.toggle('studio');
     $('#studio').setAttribute('aria-pressed', on);
@@ -422,7 +432,7 @@ function wake() {
   // Phones get longer, since there is no mouse movement to bring controls back.
   const wait = matchMedia('(pointer: coarse)').matches ? 180_000 : 20_000;
   idleTimer = setTimeout(() => {
-    const busy = document.activeElement?.matches('input, select') || rendering;
+    const busy = document.activeElement?.matches('input, select') || rendering || videoRec?.recording;
     if (conductor?.playing && !busy) document.body.classList.add('idle');
   }, wait);
 }
@@ -458,6 +468,71 @@ async function renderToFile() {
   } finally {
     btn.disabled = false;
     rendering = false;
+  }
+}
+
+// ---------- Record video (MP4 / WebM) ----------
+
+let videoRec = null;
+let recTimer = null;
+
+function formatElapsed(s) {
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return `${m}:${String(sec).padStart(2, '0')}`;
+}
+
+async function toggleVideoRecording() {
+  if (videoRec?.recording) {
+    await stopVideoRecording();
+    return;
+  }
+  const btn = $('#record-video');
+  const status = $('#render-status');
+  try {
+    if (!conductor?.playing) await play();
+    if (!videoRec) videoRec = new VideoRecorder($('#scene'), engine);
+    videoRec.start({ fps: 30 });
+    btn.textContent = 'Stop recording';
+    btn.setAttribute('aria-pressed', 'true');
+    btn.classList.add('recording');
+    const label = videoRec.format?.label ?? 'Video';
+    status.textContent = `Recording ${label}… 0:00`;
+    recTimer = setInterval(() => {
+      if (videoRec?.recording) status.textContent = `Recording ${label}… ${formatElapsed(videoRec.elapsed)}`;
+    }, 500);
+  } catch (err) {
+    console.error(err);
+    status.textContent = `Record failed: ${err.message}`;
+  }
+}
+
+async function stopVideoRecording() {
+  clearInterval(recTimer);
+  recTimer = null;
+  const btn = $('#record-video');
+  const status = $('#render-status');
+  btn.disabled = true;
+  status.textContent = 'Finalising video…';
+  try {
+    const result = await videoRec.stop();
+    if (result) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(result.blob);
+      a.download = `autonomedia-${settings.seed}.${result.ext}`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+      status.textContent = `Saved ${result.label}: ${(result.blob.size / 1e6).toFixed(1)} MB`;
+    }
+  } catch (err) {
+    console.error(err);
+    status.textContent = `Record failed: ${err.message}`;
+  } finally {
+    const fmt = pickVideoFormat();
+    btn.textContent = fmt ? `Record ${fmt.label}` : 'Record Video';
+    btn.setAttribute('aria-pressed', 'false');
+    btn.classList.remove('recording');
+    btn.disabled = !fmt;
   }
 }
 
